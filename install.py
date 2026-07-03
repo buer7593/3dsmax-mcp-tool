@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 GUP_SRCS = {
+    2022: ROOT / "native" / "bin" / "mcp_bridge_2022.gup",
     2023: ROOT / "native" / "bin" / "mcp_bridge_2023.gup",
     2024: ROOT / "native" / "bin" / "mcp_bridge_2024.gup",
     2025: ROOT / "native" / "bin" / "mcp_bridge_2025.gup",
@@ -70,6 +71,7 @@ MAX_DIRS = [
     Path(r"C:\Program Files\Autodesk\3ds Max 2025"),
     Path(r"C:\Program Files\Autodesk\3ds Max 2024"),
     Path(r"C:\Program Files\Autodesk\3ds Max 2023"),
+    Path(r"C:\Program Files\Autodesk\3ds Max 2022"),
 ]
 
 
