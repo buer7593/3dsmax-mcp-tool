@@ -1,5 +1,7 @@
 # 3dsmax-mcp
 
+这是提效工具目录下独立维护的 3ds Max MCP 工具仓库，包含 MCP server、native bridge、MaxScript、Python 工具、skills、tests 和安装交接资料，用于让 AI Agent 通过安全的工具接口控制和检查 3ds Max。
+
 <p align="left">
   <img src="./images/logo.png" alt="3dsmax-mcp logo" width="220" style="background-color: #ffffff; padding: 16px; border-radius: 8px;">
 </p>
