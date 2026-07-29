@@ -33,6 +33,22 @@ uv sync
 uv run python install.py
 ```
 
+## Codex 连接检查
+
+Codex 需要同时满足两层连接：3ds Max 内的 native bridge 已启动，以及 Codex 用户配置已注册 MCP server。Max 命名管道可用但当前任务看不到 `3dsmax-mcp` 工具时，先检查：
+
+```powershell
+codex mcp list
+```
+
+列表缺少 `3dsmax-mcp` 时执行：
+
+```powershell
+codex mcp add 3dsmax-mcp -- uv run --directory "G:\Wrok\提效工具目录\3ds Max MCP工具" 3dsmax-mcp
+```
+
+配置写入后需要新建或重新打开 Codex 任务；已经启动的任务不会动态刷新 MCP 工具清单。
+
 Restart 3ds Max, then connect your MCP client. The installer registers the server where it can; see [Advanced configuration](docs/ADVANCED.md) for manual client setup.
 
  I personally use Cursor and Codex.
