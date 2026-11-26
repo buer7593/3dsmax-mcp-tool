@@ -1,0 +1,9 @@
+# Installation manifest and payload SHA-256 bind exact bytes.
+"/maxscript/mcp_server.ms" -text
+"/maxscript/startup/mcp_autostart.ms" -text
+"/native/bin/mcp_bridge_2022.gup" -text
+"/release/安装载荷/a599786dc36fc03aaad9f93969b015b40080e9dd9fde1d73df0e2979f5d63431/maxscript/mcp_server.ms" -text
+"/release/安装载荷/a599786dc36fc03aaad9f93969b015b40080e9dd9fde1d73df0e2979f5d63431/maxscript/startup/mcp_autostart.ms" -text
+"/release/安装载荷/a599786dc36fc03aaad9f93969b015b40080e9dd9fde1d73df0e2979f5d63431/native/bin/mcp_bridge_2022.gup" -text
+"/发布通知.json" -text
+"/插件安装清单.json" -text
