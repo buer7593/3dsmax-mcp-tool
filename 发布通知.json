@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "event_id": "e73a9a964c642768ebe617b319f6b180f8e3e051aff24d611bab4e15d43da449",
+  "id": "max_3ds_mcp_tool",
+  "host": "Max",
+  "version": "1.0.5",
+  "release_revision": 2,
+  "manifest": "插件安装清单.json",
+  "manifest_sha256": "e73a9a964c642768ebe617b319f6b180f8e3e051aff24d611bab4e15d43da449",
+  "published_at": "2026-11-25T09:44:07.219250+00:00"
+}
