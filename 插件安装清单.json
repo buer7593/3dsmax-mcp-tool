@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "max_3ds_mcp_tool",
+  "name": "3ds Max MCP工具",
+  "version": "1.0.5",
+  "release_revision": 2,
+  "max_versions": [
+    "2022"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "source": "release/安装载荷/a599786dc36fc03aaad9f93969b015b40080e9dd9fde1d73df0e2979f5d63431/native/bin/mcp_bridge_2022.gup",
+      "target_root": "max_plugins",
+      "target": "mcp_bridge.gup",
+      "sha256": "c5d2a071406b70ce2415bf51508628b6237d1393e52e9df8c629141e5913dfe3",
+      "source_origin": "native/bin/mcp_bridge_2022.gup"
+    },
+    {
+      "source": "release/安装载荷/a599786dc36fc03aaad9f93969b015b40080e9dd9fde1d73df0e2979f5d63431/maxscript/mcp_server.ms",
+      "target_root": "max_scripts",
+      "target": "mcp/mcp_server.ms",
+      "sha256": "989dfdabbcac3be68b98b77a6061133c33332c000b004e018ffeba679c02db25",
+      "source_origin": "maxscript/mcp_server.ms"
+    },
+    {
+      "source": "release/安装载荷/a599786dc36fc03aaad9f93969b015b40080e9dd9fde1d73df0e2979f5d63431/maxscript/startup/mcp_autostart.ms",
+      "target_root": "max_startup",
+      "target": "mcp_autostart.ms",
+      "sha256": "7d129419ff7229dae3e19eddb3f381a25fd9b5a3055191d3c9ae3f3bf79b2fed",
+      "source_origin": "maxscript/startup/mcp_autostart.ms"
+    }
+  ],
+  "toolbar": [],
+  "scope": "仅 Max 端原生桥接；不配置 AI 账户或 MCP Python 服务",
+  "publication_protocol": 1
+}

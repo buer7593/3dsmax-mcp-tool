@@ -541,17 +541,17 @@ macroScript MCP_Start category:"MCP" tooltip:"Start MCP TCP fallback (port 8765)
 (
 	on execute do
 	(
-		if MCP_Server == undefined then
+		if ::MCP_Server == undefined then
 		(
 			format "MCP: helpers not loaded; run startup\\mcp_autostart.ms first\n"
 		)
-		else if MCP_Server.nativeBridgeAvailable() then
+		else if ::MCP_Server.nativeBridgeAvailable() then
 		(
 			format "MCP: native bridge already serving \\\\.\\pipe\\3dsmax-mcp; TCP fallback not needed\n"
 		)
 		else
 		(
-			MCP_Server.start()
+			::MCP_Server.start()
 		)
 	)
 )
@@ -560,7 +560,7 @@ macroScript MCP_Stop category:"MCP" tooltip:"Stop MCP TCP fallback" buttonText:"
 (
 	on execute do
 	(
-		if MCP_Server != undefined and MCP_Server.isRunning then MCP_Server.stop()
+		if ::MCP_Server != undefined and ::MCP_Server.isRunning then ::MCP_Server.stop()
 		else format "MCP: TCP fallback not running\n"
 	)
 )

@@ -1,5 +1,11 @@
 # 3dsmax-mcp
 
+2026-11-25 更新到 **1.0.5 r2**。备用 Start/Stop 显式访问全局服务对象。实测未加载核心及模拟原生优先分支。 [当日交接](<docs/3ds Max MCP工具_详细交接说明_20261125.md>)
+
+<!-- DOC-NAV:BEGIN -->
+文档治理维护：2026-10-28 · [当前详细交接](<docs/3ds Max MCP工具_详细交接说明_20261028.md>)
+<!-- DOC-NAV:END -->
+
 这是提效工具目录下独立维护的 3ds Max MCP 工具仓库，包含 MCP server、native bridge、MaxScript、Python 工具、skills、tests 和安装交接资料，用于让 AI Agent 通过安全的工具接口控制和检查 3ds Max。
 
 <p align="left">
@@ -44,7 +50,7 @@ codex mcp list
 列表缺少 `3dsmax-mcp` 时执行：
 
 ```powershell
-codex mcp add 3dsmax-mcp -- uv run --directory "G:\Wrok\提效工具目录\3ds Max MCP工具" 3dsmax-mcp
+codex mcp add 3dsmax-mcp -- uv run --directory "G:\Wrok\提效工具目录\小风工具箱\Max\3ds Max MCP工具" 3dsmax-mcp
 ```
 
 配置写入后需要新建或重新打开 Codex 任务；已经启动的任务不会动态刷新 MCP 工具清单。
@@ -295,3 +301,16 @@ The installer builds an agent skill from `skills/3dsmax-mcp-dev/SKILL.md` with t
 - **[Advanced configuration](docs/ADVANCED.md)** — architecture, safe mode, tool profiles, native builds, standalone chat (WIP)
 - **[CHANGELOG.md](CHANGELOG.md)** — release history
 - **[LICENSE](LICENSE)**
+
+
+<!-- MAX-DIRECTORY-20261009 -->
+2026-10-09 目录整理：当前正式位置为 `G:\Wrok\提效工具目录\小风工具箱\Max\3ds Max MCP工具`。最新记录见 [项目交接说明](项目交接说明.md)。
+
+<!-- MAX-LATEST-DELIVERY-20261009 -->
+## 当前正式交付
+
+版本：**1.0.5**。整理日期：2026-10-09。
+
+唯一推荐入口：[install.py](install.py)。
+
+当前交接：[项目交接说明](项目交接说明.md)。旧版本与被替换文件保存在本项目 `audit/历史版本/`，不参与安装。
