@@ -3,7 +3,7 @@
 2026-11-25 更新到 **1.0.5 r2**。备用 Start/Stop 显式访问全局服务对象。实测未加载核心及模拟原生优先分支。 [当日交接](<docs/3ds Max MCP工具_详细交接说明_20261125.md>)
 
 <!-- DOC-NAV:BEGIN -->
-文档治理维护：2026-10-28 · [当前详细交接](<docs/3ds Max MCP工具_详细交接说明_20261028.md>)
+文档治理维护：2026-10-28 · [当前详细交接](<docs/3ds Max MCP工具_详细交接说明_20261125.md>)
 <!-- DOC-NAV:END -->
 
 这是3ds Max MCP 工具仓库，包含 MCP server、native bridge、MaxScript、Python 工具、skills、tests 和安装交接资料，用于让 AI Agent 通过安全的工具接口控制和检查 3ds Max。
