@@ -23,21 +23,22 @@ MCP server for AI agents to control 3ds Max. This file is auto-generated from `s
 
 When you encounter a bug, unexpected behavior, or discover a MAXScript/3ds Max/MCP pitfall:
 1. Fix the issue
-2. Append the lesson to the relevant section in `skills/3dsmax-mcp-dev/SKILL.md`
+2. Record the fix in the project handoff. Update `skills/3dsmax-mcp-dev/SKILL.md` only when the user authorizes skill maintenance; do not silently change account skills
 3. One line per lesson — include the pattern or fix
 4. Check for duplicates before adding
 
 ## Project Structure
 - `src/server.py` — FastMCP server entry point
-- `src/max_client.py` — TCP socket client (connects to 127.0.0.1:8765)
+- `src/max_client.py` — named-pipe/native bridge client with explicit TCP fallback; verify the selected instance/transport rather than assuming port 8765
 - `src/tools/` — MCP tool implementations (one file per category)
 - `maxscript/mcp_server.ms` — MAXScript listener (runs inside 3ds Max)
 - `maxscript/startup/mcp_autostart.ms` — auto-start loader for 3ds Max
-- `native/` — C++ GUP bridge plugin (named pipe, 53 native handlers)
+- `native/` — C++ GUP named-pipe bridge; current handler coverage comes from the checked-out implementation
 
 ## Skills & Build
 - `skills/3dsmax-mcp-dev/SKILL.md` — source of truth (grows via learn-from-mistakes)
-- `scripts/build_skill.py` — builds `.skill` archive, copies to repo `.agents/skills/` plus user-level `.claude/skills/` and `.agents/skills/`, generates `AGENTS.md`
+- Before 3ds Max tool or scene work, read the [local agent guide](skills/3dsmax-mcp-dev/SKILL.md) for tool choice, scene organization, tool coverage, MAXScript pitfalls, and reference links.
+- `scripts/build_skill.py` — build() packages and installs skills (separate authorization required); for rule-only updates call generate_agents_md() alone after changing AGENTS_HEADER or the authorized skill source
 - `.agents/skills/` and `AGENTS.md` are gitignored — never edit them directly
 
 ## Key Patterns
@@ -54,27 +55,11 @@ When you encounter a bug, unexpected behavior, or discover a MAXScript/3ds Max/M
 
 
 def generate_agents_md():
-    """Generate AGENTS.md from the repo header + inlined skill file.
-
-    Codex/Gemini read AGENTS.md from the repo root. They don't have
-    the skill system, so we inline SKILL.md directly into AGENTS.md.
-    """
-    # Inline SKILL.md only (pitfalls, tool reference, architecture).
-    # MAXScript reference files (maxscript-*.md) are too large to inline —
-    # agents can read them on demand from skills/3dsmax-mcp-dev/
-    parts = [AGENTS_HEADER, "", "---", ""]
-
-    if SKILL_SRC.exists():
-        # Strip frontmatter from SKILL.md
-        skill_text = SKILL_SRC.read_text("utf-8")
-        if skill_text.startswith("---"):
-            end = skill_text.find("---", 3)
-            if end != -1:
-                skill_text = skill_text[end + 3:].lstrip("\n")
-        parts.append(skill_text)
-
-    AGENTS_MD.write_text("\n".join(parts), "utf-8")
-    print(f"  Generated {AGENTS_MD.name} (with inlined SKILL.md)")
+    """Generate the repo rules with a pointer to the checked-in skill."""
+    if not SKILL_SRC.is_file():
+        raise FileNotFoundError(SKILL_SRC)
+    AGENTS_MD.write_text(AGENTS_HEADER, encoding="utf-8")
+    print(f"  Generated {AGENTS_MD.name}")
 
 
 def collect_skill_files():
