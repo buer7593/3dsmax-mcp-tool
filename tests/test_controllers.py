@@ -21,7 +21,15 @@ class ControllerToolTests(unittest.TestCase):
     @patch("src.tools.controllers.client")
     def test_inspect_track_view_bounds_depth_and_forwards_filters(self, client) -> None:
         client.native_available = True
-        client.send_command.return_value = {"result": '{"object":"Box001"}'}
+        payload = {
+            "object": "Box001",
+            "rootTrackCount": 1,
+            "tracks": [{
+                "name": "transform", "path": "[#transform]", "controller": "PRS", "childCount": 1,
+                "children": [{"name": "position", "path": "[#transform][#position]"}],
+            }],
+        }
+        client.send_command.return_value = {"result": json.dumps(payload)}
         result = inspect_track_view("Box001", depth=9, filter="position", include_values=False)
 
         client.send_command.assert_called_once()
@@ -30,7 +38,7 @@ class ControllerToolTests(unittest.TestCase):
         self.assertEqual(json.loads(call.args[0]), {
             "name": "Box001", "depth": 6, "filter": "position", "include_values": False,
         })
-        self.assertEqual(json.loads(result)["object"], "Box001")
+        self.assertEqual(json.loads(result), payload)
 
 
 if __name__ == "__main__":
