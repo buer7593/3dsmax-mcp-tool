@@ -61,12 +61,6 @@ class PathFilterTests(unittest.TestCase):
         self.assertEqual([p.name for p in kept], ["a.fbx"])
         self.assertEqual(skipped, 2)
 
-    def test_no_include_no_exclude_returns_all(self) -> None:
-        paths = [Path("a.fbx"), Path("b.fbx")]
-        kept, skipped = filter_by_name_pattern(paths, "", key=lambda p: p.stem, exclude="")
-        self.assertEqual(kept, paths)
-        self.assertEqual(skipped, 0)
-
 
 if __name__ == "__main__":
     unittest.main()

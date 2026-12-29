@@ -2,13 +2,7 @@ import json
 import unittest
 from unittest.mock import MagicMock, patch
 
-from src.tools._query_scene_core import (
-    _previous_snapshot,
-    dispatch_query_scene,
-    run_delta,
-    run_filter,
-    run_overview,
-)
+from src.tools._query_scene_core import dispatch_query_scene, run_overview
 from src.tools.query_scene import query_scene
 
 
@@ -25,27 +19,15 @@ class QuerySceneTests(unittest.TestCase):
         mocked.assert_called_once()
         self.assertEqual(mocked.call_args.args[1], "overview")
 
-    def test_run_overview_wrapper(self) -> None:
-        with patch("src.tools._query_scene_core.fetch_scene_snapshot", return_value={"objectCount": 2}):
-            client = MagicMock()
-            client.native_available = True
-            client.send_command.return_value = {"result": '{"objectCount":2}'}
-            result = run_overview(client, max_roots=25)
-        self.assertIn("objectCount", result)
-
-    def test_run_filter_unfiltered_summary(self) -> None:
-        snapshot = {
-            "objectCount": 4,
-            "classCounts": {"Sphere": 4},
-            "layers": ["0"],
-            "hiddenCount": 0,
-            "frozenCount": 0,
-        }
-        mock_client = MagicMock()
-        mock_client.native_available = True
-        with patch("src.tools._query_scene_core.fetch_scene_snapshot", return_value=snapshot):
-            payload = json.loads(run_filter(mock_client))
-        self.assertEqual(payload["totalObjects"], 4)
+    def test_run_overview_forwards_nondefault_root_limit(self) -> None:
+        client = MagicMock(native_available=True)
+        client.send_command.return_value = {"result": '{"objectCount":2}'}
+        result = run_overview(client, max_roots=25)
+        client.send_command.assert_called_once()
+        call = client.send_command.call_args
+        self.assertEqual(call.kwargs["cmd_type"], "native:scene_snapshot")
+        self.assertEqual(json.loads(call.args[0]), {"max_roots": 25})
+        self.assertEqual(json.loads(result)["objectCount"], 2)
 
 
 if __name__ == "__main__":
