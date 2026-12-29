@@ -40,6 +40,18 @@ class ControllerToolTests(unittest.TestCase):
         })
         self.assertEqual(json.loads(result), payload)
 
+        # No native bridge: the script transport must keep the same child tracks.
+        client.reset_mock()
+        client.native_available = False
+        fallback = inspect_track_view("Box001", depth=9, filter="position", include_values=False)
+        client.send_command.assert_called_once()
+        script_call = client.send_command.call_args
+        self.assertNotIn("cmd_type", script_call.kwargs)
+        self.assertIn('getNodeByName "Box001"', script_call.args[0])
+        self.assertIn('local filterStr = "position"', script_call.args[0])
+        self.assertIn("local includeValues = false", script_call.args[0])
+        self.assertEqual(json.loads(fallback), payload)
+
 
 if __name__ == "__main__":
     unittest.main()
