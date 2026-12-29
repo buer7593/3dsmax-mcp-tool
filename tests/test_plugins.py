@@ -127,7 +127,7 @@ class PluginToolTests(unittest.TestCase):
         self.assertEqual(result["class"], "RailClone_Pro")
         self.assertEqual(result["properties"][0]["name"], "spline")
 
-    def test_build_manifest_merges_overlay_and_runtime_data(self) -> None:
+    def test_get_plugin_manifest_merges_overlay_and_runtime_data(self) -> None:
         with (
             patch("src.tools.plugins._fetch_runtime_classes", return_value=RUNTIME_CLASSES),
             patch("src.tools.plugins._get_scene_instance_counts", return_value={"tyFlow": 1, "tyMesher": 0}),
@@ -138,7 +138,7 @@ class PluginToolTests(unittest.TestCase):
             ]),
             patch("src.tools.plugins.get_plugin_capabilities", return_value='{"plugins":{"tyFlow":true}}'),
         ):
-            manifest = _build_manifest("tyflow")
+            manifest = json.loads(get_plugin_manifest("tyflow"))
 
         self.assertEqual(manifest["plugin"], "tyFlow")
         self.assertEqual(manifest["installed"], True)
@@ -172,13 +172,6 @@ class PluginToolTests(unittest.TestCase):
         self.assertEqual(manifest["sceneInstancesCoverage"]["classesCounted"], 20)
         self.assertEqual(manifest["sceneInstancesCoverage"]["truncated"], True)
         self.assertTrue(any("sampled for the first 20" in warning for warning in manifest["warnings"]))
-
-    def test_get_plugin_manifest_returns_json(self) -> None:
-        with patch("src.tools.plugins._build_manifest", return_value={"plugin": "tyFlow", "installed": True}):
-            result = json.loads(get_plugin_manifest("tyflow"))
-
-        self.assertEqual(result["plugin"], "tyFlow")
-        self.assertEqual(result["installed"], True)
 
     def test_plugin_guide_markdown_renders_sections(self) -> None:
         with patch("src.tools.plugins._build_manifest", return_value={

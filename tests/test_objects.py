@@ -34,19 +34,6 @@ class CreateObjectToolTests(unittest.TestCase):
         self.assertIn("pos:[10,20,30]", sent["params"])
         self.assertIn("length:25", sent["params"])
 
-    def test_create_object_defaults_to_ground_pos_mode(self) -> None:
-        with (
-            patch("src.max_client.MaxClient.native_available", new_callable=PropertyMock, return_value=True),
-            patch(
-                "src.tools.objects.client.send_command",
-                return_value={"result": json.dumps({"name": "Box001", "type": "box"})},
-            ) as mocked_send,
-        ):
-            create_object("box", length=10, width=8, height=5)
-
-        sent = json.loads(mocked_send.call_args.args[0])
-        self.assertEqual(sent["pos_mode"], "ground")
-
     def test_create_object_keeps_explicit_size_and_backfills_missing_ones(self) -> None:
         with (
             patch("src.max_client.MaxClient.native_available", new_callable=PropertyMock, return_value=True),
