@@ -3,6 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from src.tools.tyflow import (
+    KNOWN_OPERATORS,
     SHAPE_3D_IDS,
     create_tyflow,
     create_tyflow_preset,
@@ -23,8 +24,15 @@ class TyFlowToolTests(unittest.TestCase):
     def test_list_operator_types_parses_json(self) -> None:
         with patch("src.tools.tyflow.client.send_command", return_value={
             "result": '{"available":["Birth","Shape"],"unavailable":["Fake Op"]}'
-        }):
+        }) as send:
             result = json.loads(list_tyflow_operator_types())
+
+        send.assert_called_once()
+        script = send.call_args.args[0]
+        candidates = ", ".join(f'"{name}"' for name in KNOWN_OPERATORS)
+        self.assertIn(f"local opNames = #({candidates})", script)
+        self.assertIn("ev.addOperator n", script)
+        self.assertIn("delete flow", script)
 
         self.assertEqual(result["available"][0], "Birth")
         self.assertEqual(result["unavailable"][0], "Fake Op")
@@ -53,11 +61,19 @@ class TyFlowToolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             get_tyflow_particles("Flow001", max_particles=0)
 
-    def test_particle_count_parses_response(self) -> None:
-        with patch("src.tools.tyflow.client.send_command", return_value={"result": '{"name":"Flow001","particleCount":42}'}):
-            result = json.loads(get_tyflow_particle_count("Flow001"))
+    def test_particle_count_queries_selected_flow_at_the_requested_frame(self) -> None:
+        with patch("src.tools.tyflow.client.send_command", return_value={
+            "result": '{"name":"Rain Drops","particleCount":42}'
+        }) as send:
+            result = json.loads(get_tyflow_particle_count("Rain Drops", frame=37))
 
-        self.assertEqual(result["particleCount"], 42)
+        send.assert_called_once()
+        script = send.call_args.args[0]
+        self.assertIn('getNodeByName "Rain Drops"', script)
+        self.assertIn("sliderTime = 37f", script)
+        self.assertIn("flow.updateParticles 37f", script)
+        self.assertIn("flow.numParticles()", script)
+        self.assertEqual(result, {"name": "Rain Drops", "particleCount": 42})
 
     def test_create_preset_delegates_to_create(self) -> None:
         with patch("src.tools.tyflow.create_tyflow", return_value='{"name":"ty_rain"}') as mocked_create:
